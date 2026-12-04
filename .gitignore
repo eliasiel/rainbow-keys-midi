@@ -55,3 +55,6 @@ __pycache__/
 # Owner-approved prototype photographs (only these media exceptions).
 !/docs/images/rainbow-keys-front.jpg
 !/docs/images/rainbow-keys-top.jpg
+
+# Local device uploader; retained on the development machine.
+/upload_to_pico.ps1

@@ -86,7 +86,7 @@ def transcribe(path: Path, name: str, engine: str, config: dict) -> Part:
         try:
             from basic_pitch.inference import predict
         except ImportError as exc:
-            raise RuntimeError('Install requirements-audio-ml.txt for Basic Pitch, or select --engine other=spectral') from exc
+            raise RuntimeError('Install requirements/requirements-audio-ml.txt for Basic Pitch, or select --engine other=spectral') from exc
         _, _, events = predict(str(path), minimum_note_length=config['min_note']*1000)
         part.notes = [Note(float(s), float(e), int(p), int(np.clip(a*127, 1, 127)), float(a))
                       for s, e, p, a, _ in events]

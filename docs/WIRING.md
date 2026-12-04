@@ -1,6 +1,6 @@
 # Wiring — Kid MIDI Toy (Pico + VS1053 + OLED + Keypad)
 
-Canonical pin numbers live in `[src/config.py](src/config.py)`. This doc explains **how to wire** and **how to debug** connections.
+Canonical pin numbers live in `[src/config.py](../src/config.py)`. This doc explains **how to wire** and **how to debug** connections.
 
 Hardware: **Pimoroni Pico Plus 2 W**, **HW-261 VS1053 shield**, **SSD1306 OLED (128×64 I2C)**, **Pimoroni RGB Keypad**, **PAM8403 amp**.
 
@@ -212,4 +212,4 @@ python -m mpremote connect COM3 run src/button_test.py
 4. **One serial owner** — close Cursor REPL / Thonny before `upload_to_pico.ps1` or mpremote.
 5. After rewiring, update `src/config.py` `OLEDConfig.SDA` / `SCL` if pins change, then `.\upload_to_pico.ps1`.
 
-More history and verified tests: `[WORKING_SETUP_LOG.md](WORKING_SETUP_LOG.md)`.
+More history and verified tests: `WORKING_SETUP_LOG.md` (local-only, excluded from Git).

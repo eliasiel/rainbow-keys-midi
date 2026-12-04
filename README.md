@@ -40,6 +40,8 @@ flowchart LR
     CAD[encloser.py and m3_hardware.py] --> Export[export_print.py: printable parts]
 ```
 
+Supporting guides are in `docs/`, dependency manifests in `requirements/`, and upstream notices in `LICENSES/`. Run the following shell commands from the repository root.
+
 `src/` contains MicroPython firmware and bench diagnostics. `audio_sev/` and `audio_to_sev.py` implement desktop conversion. `tools/` includes offline utilities, host simulations, and device-writing utilities; inspect a tool before running it. `tests_audio/` contains host pytest tests. `hw_tests/` operates physical hardware. Root Blender scripts generate the enclosure.
 
 ## Desktop setup
@@ -49,12 +51,12 @@ Python 3.10 is recommended for the pinned numerical dependencies. Firmware uses 
 ```powershell
 python -m venv .venv-audio
 .\.venv-audio\Scripts\Activate.ps1
-python -m pip install -r requirements-audio-test.txt
+python -m pip install -r requirements/requirements-audio-test.txt
 python audio_to_sev.py --help
 python audio_to_sev.py my-song.mid --output-dir output --preview
 ```
 
-On Linux/macOS, activate with `source .venv-audio/bin/activate`. Install `requirements-audio-ml.txt` only for ML transcription. Model downloads and model access terms are separate prerequisites. Existing Windows CPU lockfiles are environment snapshots, not cross-platform guarantees. See [audio conversion](AUDIO_TO_SEV.md) for engines, stem alignment, batch operation, and limitations.
+On Linux/macOS, activate with `source .venv-audio/bin/activate`. Install `requirements/requirements-audio-ml.txt` only for ML transcription. Model downloads and model access terms are separate prerequisites. Existing Windows CPU lockfiles are environment snapshots, not cross-platform guarantees. See [audio conversion](docs/AUDIO_TO_SEV.md) for engines, stem alignment, batch operation, and limitations.
 
 Use `audio_to_sev.example.json` as a configuration template:
 
@@ -66,11 +68,11 @@ Only use inputs you have permission to process and distribute. Media, model file
 
 ## Firmware configuration and deployment
 
-The documented target is a **Pimoroni Pico Plus 2 W**, with an HW-261 VS1053 shield, Pimoroni RGB Keypad, SSD1306 128×64 I2C display, menu buttons, and audio amplification. See [hardware and assembly](docs/HARDWARE.md) and [wiring](WIRING.md).
+The documented target is a **Pimoroni Pico Plus 2 W**, with an HW-261 VS1053 shield, Pimoroni RGB Keypad, SSD1306 128×64 I2C display, menu buttons, and audio amplification. See [hardware and assembly](docs/HARDWARE.md) and [wiring](docs/WIRING.md).
 
 Pin assignments and timing options are in `src/config.py`. Current settings use flash songs (`SONGS_ON_FLASH=True`, `SONGS_ROOT="/songs"`), with SD startup mounting disabled. Band Builder separately expects `/band_songs`. OLED uses SoftI2C on GP0/GP1; the keypad uses I2C0 on GP4/GP5.
 
-Install `mpremote` in your chosen host environment. Set `PICO_PORT` to the actual device port. The existing `upload_to_pico.ps1` transfers files and resets the device; it is **not a fresh-checkout deployment recipe yet**. Required local media and the vendor MIDI patch are deliberately excluded. The Band Builder upload map matches the runtime names and `/band_songs` destination. Supply the documented local prerequisites before a full upload. Do not run the legacy nuke/restore utilities as installation steps.
+Install `mpremote` in your chosen host environment. Set `PICO_PORT` to the actual device port. The local-only, Git-ignored `upload_to_pico.ps1` transfers files and resets the device; it is **not a fresh-checkout deployment recipe yet**. Required local media and the vendor MIDI patch are deliberately excluded. The Band Builder upload map matches the runtime names and `/band_songs` destination. Supply the documented local prerequisites before a full upload. Do not run the legacy nuke/restore utilities as installation steps.
 
 Local asset requirements and the restoration checklist are in [asset policy](docs/ASSETS.md). No UF2 version is certified by this preparation pass. Use a board-compatible MicroPython image and verify the wiring before device operation.
 
@@ -88,13 +90,13 @@ python tools/test_song_animation.py
 python tools/test_deployment_manifest.py
 ```
 
-With the original local assets available, `tools/test_startup.py` passes 16 checks. `tools/test_maker_display.py` passes without assets. `tools/test_song_animation.py` passes all 6 tests. `tools/test_regressions.py` uses temporary generated fixtures and passes independently of the song library. `tools/test_deployment_manifest.py` checks the upload/runtime contract. See [recorded results](docs/PUBLICATION_READINESS.md) rather than assuming every script named `test` is a desktop test.
+With the original local assets available, `tools/test_startup.py` passes 16 checks. `tools/test_maker_display.py` passes without assets. `tools/test_song_animation.py` passes all 6 tests. `tools/test_regressions.py` uses temporary generated fixtures and passes independently of the song library. `tools/test_deployment_manifest.py` checks the upload/runtime contract when the local uploader is available and explicitly skips its two checks in source-only clones. See [recorded results](docs/PUBLICATION_READINESS.md) rather than assuming every script named `test` is a desktop test.
 
 `python hw_tests/run.py` lists hardware checks without selecting one. Device tests require the assembled board and may produce sound or change GPIO state. They were not run in this audit.
 
 ## Enclosure
 
-Use Blender to run `encloser.py`, then export with `export_print.py` or `export_bezel.py`. Scripts locate the project through the script path, saved blend path, then current directory. Generated models remain under ignored `old/model/`. See [M3 hardware](M3_HARDWARE.md) for bore and insert dimensions. Blender execution and print fit have not been verified in this pass.
+Use Blender to run `encloser.py`, then export with `export_print.py` or `export_bezel.py`. Scripts locate the project through the script path, saved blend path, then current directory. Generated models remain under ignored `old/model/`. See [M3 hardware](docs/M3_HARDWARE.md) for bore and insert dimensions. Blender execution and print fit have not been verified in this pass.
 
 ## Demonstration
 

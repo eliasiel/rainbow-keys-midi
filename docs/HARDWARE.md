@@ -1,6 +1,6 @@
 # Hardware and assembly notes
 
-This is a source-backed assembly overview, not a newly tested electrical design. Detailed bench wiring is in [WIRING.md](../WIRING.md); configuration in [src/config.py](../src/config.py) is the current software pin map.
+This is a source-backed assembly overview, not a newly tested electrical design. Detailed bench wiring is in [WIRING.md](WIRING.md); configuration in [src/config.py](../src/config.py) is the current software pin map.
 
 ## Bill of materials
 
@@ -29,7 +29,7 @@ The documented harness uses 5 V for the codec shield/amplifier supply and 3.3 V 
 
 ## Mechanical design
 
-`encloser.py` generates the Blender model; `export_print.py` joins print assemblies and exports STL parts. `m3_hardware.py` centralizes nominal 4.1 mm insert bores, 5.5 mm blind depth, and 3.4 mm screw clearance. These are design values; printer tolerances and supplier insert dimensions must be verified. See [M3_HARDWARE.md](../M3_HARDWARE.md).
+`encloser.py` generates the Blender model; `export_print.py` joins print assemblies and exports STL parts. `m3_hardware.py` centralizes nominal 4.1 mm insert bores, 5.5 mm blind depth, and 3.4 mm screw clearance. These are design values; printer tolerances and supplier insert dimensions must be verified. See [M3_HARDWARE.md](M3_HARDWARE.md).
 
 ## Firmware constraints
 

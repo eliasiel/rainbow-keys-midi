@@ -1,21 +1,10 @@
 Publication candidates, 2026-12-04. Text/AST/scanner coverage; focused semantic review as documented. Two approved JPEGs reviewed visually and for metadata.
 
 .gitignore
-AUDIO_QUALITY_TEST.md
-AUDIO_TO_SEV.md
-BAND_BUILDER.md
-ERROR_NUMBERS.md
 LICENSE
 LICENSES/MicroPython.txt
 LICENSES/Pimoroni.txt
-M3_HARDWARE.md
-MODES.md
 README.md
-SHARED_SPI.md
-SONG_MAKER.md
-SONG_PLAY_ANIMATION.md
-STARTUP_INTRO.md
-WIRING.md
 audio_sev/__init__.py
 audio_sev/audio.py
 audio_sev/harmony.py
@@ -29,11 +18,22 @@ audio_to_sev.clean_accompaniment.json
 audio_to_sev.example.json
 audio_to_sev.py
 docs/ASSETS.md
+docs/AUDIO_QUALITY_TEST.md
+docs/AUDIO_TO_SEV.md
+docs/BAND_BUILDER.md
+docs/ERROR_NUMBERS.md
 docs/HARDWARE.md
+docs/M3_HARDWARE.md
+docs/MODES.md
 docs/PORTFOLIO.md
 docs/PUBLICATION_READINESS.md
 docs/REVIEWED_FILES.txt
+docs/SHARED_SPI.md
+docs/SONG_MAKER.md
+docs/SONG_PLAY_ANIMATION.md
+docs/STARTUP_INTRO.md
 docs/THIRD_PARTY_REVIEW.md
+docs/WIRING.md
 docs/images/rainbow-keys-front.jpg
 docs/images/rainbow-keys-top.jpg
 encloser.py
@@ -41,11 +41,11 @@ export_bezel.py
 export_print.py
 hw_tests/run.py
 m3_hardware.py
-requirements-audio-ml.txt
-requirements-audio-test.txt
-requirements-audio-windows-cpu.lock.txt
-requirements-audio.txt
-requirements-muscriptor-windows-cpu.lock.txt
+requirements/requirements-audio-ml.txt
+requirements/requirements-audio-test.txt
+requirements/requirements-audio-windows-cpu.lock.txt
+requirements/requirements-audio.txt
+requirements/requirements-muscriptor-windows-cpu.lock.txt
 set_song_animation.ps1
 src/anims/__init__.py
 src/anims/catalog.py
@@ -183,4 +183,3 @@ tools/verify_pull_me_under.py
 tools/verify_song_art.py
 tools/verify_song_middle_rows.py
 tools/wav_names_to_midi.py
-upload_to_pico.ps1

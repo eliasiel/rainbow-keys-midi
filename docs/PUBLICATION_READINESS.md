@@ -24,7 +24,7 @@
 
 ## Validation
 
-Environment: Windows; new Python 3.10 `.venv-publication`, installed from `requirements-audio-test.txt`. Existing audio and MuScriptor environments were retained.
+Environment: Windows; new Python 3.10 `.venv-publication`, installed from `requirements/requirements-audio-test.txt`. Existing audio and MuScriptor environments were retained.
 
 - PASS: clean base/test dependency installation; `pip check` reports no broken requirements.
 - PASS: `python -m pytest tests_audio -q` — 38 tests in 89.67 seconds in the fresh environment. Earlier source-only copy also passed 38 tests.
@@ -76,3 +76,7 @@ Added two owner-supplied prototype photographs to the README with specific `.git
 ## Remote verification
 
 Verified GitHub `main` matched the pushed photo commit. GitHub Contents API returned README and both JPEG files with expected byte sizes (164,327 and 267,263). GitHub repository metadata confirmed private visibility. A documentation-only follow-up records completion.
+
+## Documentation organization update
+
+Moved root supporting Markdown guides into `docs/` and root dependency manifests into `requirements/`; `README.md` and `LICENSE` stay at the root. Third-party TXT notices remain in `LICENSES/`. Updated links and installation commands. At the owner's request, `upload_to_pico.ps1` is now ignored and removed from the current tracked tree while retained locally. Its contract tests run locally and explicitly skip when the uploader is absent. Previous commits retain their original files; history was not rewritten.

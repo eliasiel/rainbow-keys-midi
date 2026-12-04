@@ -7,6 +7,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@unittest.skipUnless((ROOT / "upload_to_pico.ps1").is_file(),
+                     "Local-only upload_to_pico.ps1 is not included in source clones")
 class DeploymentManifestTests(unittest.TestCase):
     def test_band_upload_names_match_runtime(self):
         tree = ast.parse((ROOT / "src/toy_band.py").read_text())

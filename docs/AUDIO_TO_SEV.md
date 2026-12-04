@@ -26,7 +26,7 @@ Do not disable TLS verification to fetch the checkpoint. The raw MuScriptor
 MIDI is retained; the SEV conversion may simplify it to fit device limits.
 The generated preview uses simple synthesized tones/noise, not realistic GM
 instrument sounds. CPU dependencies are recorded in
-`requirements-muscriptor-windows-cpu.lock.txt`.
+`requirements/requirements-muscriptor-windows-cpu.lock.txt`.
 
 ### Original transcription pipeline
 
@@ -36,8 +36,8 @@ packages have substantial numerical/ML dependencies.
 ```powershell
 python -m venv .venv-audio
 .\.venv-audio\Scripts\Activate.ps1
-python -m pip install -r requirements-audio-test.txt
-python -m pip install -r requirements-audio-ml.txt
+python -m pip install -r requirements/requirements-audio-test.txt
+python -m pip install -r requirements/requirements-audio-ml.txt
 ```
 
 On Linux, activate with `source .venv-audio/bin/activate`. The base requirements
@@ -55,9 +55,9 @@ Base-only installation supports MIDI, pYIN, spectral and percussion conversion.
 Balanced/high full-mix conversion requires the ML requirements. Missing models
 fail explicitly; no hidden substitution with a less accurate engine occurs.
 
-`requirements-audio-windows-cpu.lock.txt` records the exact installed Windows
+`requirements/requirements-audio-windows-cpu.lock.txt` records the exact installed Windows
 Python 3.10 CPU environment. To reproduce it, install using
-`python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-audio-windows-cpu.lock.txt`.
+`python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements/requirements-audio-windows-cpu.lock.txt`.
 Use the smaller requirements files on other platforms or for CUDA builds.
 
 ## Commands
