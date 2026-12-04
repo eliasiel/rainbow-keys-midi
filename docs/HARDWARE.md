@@ -1,6 +1,6 @@
 # Hardware and assembly notes
 
-This is a source-backed assembly overview, not a newly tested electrical design. Detailed bench wiring is in [WIRING.md](WIRING.md); configuration in [src/config.py](../src/config.py) is the current software pin map.
+Components, interfaces, and assembly notes for the prototype. Detailed bench wiring is in [WIRING.md](WIRING.md); configuration in [src/config.py](../src/config.py) is the current software pin map.
 
 ## Bill of materials
 
@@ -16,7 +16,7 @@ This is a source-backed assembly overview, not a newly tested electrical design.
 
 OLED SCL/SDA use GP0/GP1, with buttons on GP6/GP2/GP8/GP9. Keypad SDA/SCL use GP4/GP5; LED CS/clock/data use GP17/GP18/GP19. VS1053 clock/MOSI/MISO use GP14/GP15/GP16, XCS GP20, XDCS GP21, DREQ GP22, and reset GP26. Shield SD CS uses GP13 on the shared SPI bus.
 
-The documented harness uses 5 V for the codec shield/amplifier supply and 3.3 V for the OLED, with a common ground. Confirm each actual module's voltage compatibility, amplifier wiring, supply current budget, and power-bank behavior before assembly. This audit did not measure them. Do not infer voltage tolerance from the signal names.
+The documented harness uses 5 V for the codec shield/amplifier supply and 3.3 V for the OLED, with a common ground. Confirm each actual module's voltage compatibility, amplifier wiring, supply current budget, and power-bank behavior before assembly. These ratings have not been measured. Do not infer voltage tolerance from the signal names.
 
 ## Assembly sequence
 
@@ -29,7 +29,7 @@ The documented harness uses 5 V for the codec shield/amplifier supply and 3.3 V 
 
 ## Mechanical design
 
-`encloser.py` generates the Blender model; `export_print.py` joins print assemblies and exports STL parts. `m3_hardware.py` centralizes nominal 4.1 mm insert bores, 5.5 mm blind depth, and 3.4 mm screw clearance. These are design values; printer tolerances and supplier insert dimensions must be verified. See [M3_HARDWARE.md](M3_HARDWARE.md).
+`enclosure/encloser.py` generates the Blender model; `enclosure/export_print.py` joins print assemblies and exports STL parts. `enclosure/m3_hardware.py` centralizes nominal 4.1 mm insert bores, 5.5 mm blind depth, and 3.4 mm screw clearance. These are design values; printer tolerances and supplier insert dimensions must be verified. See [enclosure documentation](../enclosure/README.md).
 
 ## Firmware constraints
 

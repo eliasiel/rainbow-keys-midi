@@ -1,27 +1,25 @@
-# Local asset policy
+# Local assets and device prerequisites
 
-The entire `assets/` directory is ignored and retained locally. Audio examples, generated conversion output, deploy song libraries, binary animation packs, Blender binaries, spreadsheets, archives, and firmware images are also excluded. No files were deleted. There was no project Git history before preparation, so these files have not been committed here.
+The repository contains source code and prototype photographs. Music, animation packs, model weights, reference models, and vendor firmware remain local and are excluded from Git.
 
-Ignoring assets does not make a full firmware checkout self-contained. Do not force-add them to work around deployment failures.
+## Firmware assets
 
-## Required for the existing local workflows
+- `assets/intro/startup_rgb.py`, `rainbow_keys_intro.sev`, and optional `rainbow_keys_intro.olbm`: startup sequence and its integration tests.
+- `assets/Rainbow Band/songs/`: local Band Builder arrangements mapped to the title-cased names in `src/toy_band.py`, under `/band_songs` on the device.
+- `assets/songs/`: additional local song files used by development tools.
+- `src/anims/*.olbm`: binary OLED animation packs.
+- `src/vs1053_patch.py`: local VS1053b real-time MIDI start patch, defining `RTMIDI_PLUGIN`. Obtain it from the vendor under the applicable terms; both MIDI loaders import it when needed. No payload is downloaded automatically.
 
-- `assets/intro/startup_rgb.py`, `rainbow_keys_intro.sev`, and optional `rainbow_keys_intro.olbm`: startup upload/tests.
-- `assets/songs/`: local song and Band Builder fixtures used by preparation and regression scripts.
-- `assets/Rainbow Band/`: additional local arrangements and artwork.
-- `src/anims/*.olbm`: binary animation packs, separately ignored even though outside `assets/`.
-- Local song art, animation source files, previews, and MIDI libraries: optional visual/music development workflows.
+The device-specific uploader and animation configuration helper are local tools, not part of a source checkout. The optional deployment-manifest tests skip when the uploader is absent.
 
-`tools/test_startup.py` imports Python from the ignored intro folder only when its startup tests run; other suites can reuse its fake clock/display without those assets. Some additional legacy simulations require local song fixtures. Those checks cannot be advertised as portable tests until the fixtures are replaced or cleared for redistribution.
+## Enclosure assets
 
-## Before restoring any publication asset
+Blender scripts use reference models and artwork under `old/model/`. Keep those files in place when working with an existing local setup. See the [enclosure guide](../enclosure/README.md) for commands and output paths.
 
-Record its author, exact source, license or explicit permission, required notices, and any modifications. Confirm that derived MIDI/SEV/artwork can also be distributed. Remove identifying metadata where appropriate. Add only specifically cleared paths; keep the default exclusions.
+## Test fixtures
 
-The upload manifest maps six local snake-case Band Builder files from `assets/Rainbow Band/songs` to the title-cased runtime names under `/band_songs`; an offline contract test verifies the mapping.
+Song-engine regressions generate temporary MIDI/SEV fixtures. Startup integration tests need the original intro assets; other host suites can reuse the fake clock/display without them. Legacy simulations may require additional local song files.
 
-The owner approved original source publication and MIT licensing. Embedded original bitmap code is covered by that approval; it does not license third-party media. Vendor MIDI words formerly duplicated in two source files now live only in ignored `src/vs1053_patch.py`, preserved byte-for-byte locally. Both loaders import that module when loading MIDI. The full uploader requires it; a source-only checkout will report it missing. Obtain the correct VS1053b real-time MIDI start patch from the vendor under its applicable terms and provide a local `RTMIDI_PLUGIN` sequence before deployment. No firmware payload is downloaded automatically.
+## Media rights
 
-## Approved prototype photos
-
-The owner supplied and explicitly approved `docs/images/rainbow-keys-front.jpg` and `docs/images/rainbow-keys-top.jpg` for publication. These are the only JPEG exceptions to the ignore policy. Both are copied unchanged; metadata inspection found no EXIF/GPS fields. Visible content was reviewed: prototype hardware on a tabletop, without people or identifying documents. Photos are documentation; the software MIT license does not claim rights to third-party marks visible on the hardware.
+Use music, artwork, models, and vendor code under their applicable licenses. Document sources and retain required notices before distributing derived media. The two photographs in `docs/images/` show the assembled prototype; no video is included. Third-party marks visible on hardware retain their respective ownership.

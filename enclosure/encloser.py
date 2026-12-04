@@ -24,8 +24,11 @@ def _project_dir():
             path = os.path.dirname(path)
         cur = path
         for _ in range(8):
-            if os.path.isfile(os.path.join(cur, "encloser.py")):
+            if os.path.isfile(os.path.join(cur, "enclosure", "encloser.py")):
                 return cur
+            if (os.path.basename(cur) == "enclosure"
+                    and os.path.isfile(os.path.join(cur, "encloser.py"))):
+                return os.path.dirname(cur)
             parent = os.path.dirname(cur)
             if parent == cur:
                 break
@@ -4115,8 +4118,8 @@ else:
 
 if BEZEL_EXPORT_STL and OLED_BEZEL_ENABLED and bpy.data.objects.get("OLED_Bezel"):
     import sys
-    if PROJECT_DIR not in sys.path:
-        sys.path.insert(0, PROJECT_DIR)
+    if os.path.join(PROJECT_DIR, "enclosure") not in sys.path:
+        sys.path.insert(0, os.path.join(PROJECT_DIR, "enclosure"))
     import export_print
     export_print.EXPORT_ONLY = ("OLED_Bezel",)
     export_print.LAYOUT_PARTS_ON_BED = False

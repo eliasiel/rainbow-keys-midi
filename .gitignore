@@ -58,3 +58,9 @@ __pycache__/
 
 # Local device uploader; retained on the development machine.
 /upload_to_pico.ps1
+
+# Local helpers and development notes
+/export_bezel.py
+/enclosure/export_bezel.py
+/set_song_animation.ps1
+/.local/

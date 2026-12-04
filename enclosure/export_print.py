@@ -4,7 +4,7 @@ export_print.py — Join print assemblies and export STLs for the RGB MIDI enclo
 Run after encloser.py has saved the .blend file.
 
 Headless:
-  blender --background "old/model/rgb_enclouser.blend" --python export_print.py
+  blender --background "old/model/rgb_enclouser.blend" --python enclosure/export_print.py
 
 Inside Blender (Text Editor → Run Script) with the enclosure blend open:
   import export_print   # or paste/run this file
@@ -37,8 +37,11 @@ def _project_dir():
             path = os.path.dirname(path)
         cur = path
         for _ in range(8):
-            if os.path.isfile(os.path.join(cur, "encloser.py")):
+            if os.path.isfile(os.path.join(cur, "enclosure", "encloser.py")):
                 return cur
+            if (os.path.basename(cur) == "enclosure"
+                    and os.path.isfile(os.path.join(cur, "encloser.py"))):
+                return os.path.dirname(cur)
             parent = os.path.dirname(cur)
             if parent == cur:
                 break
@@ -48,8 +51,8 @@ def _project_dir():
 
 PROJECT_DIR = _project_dir()
 import sys
-if PROJECT_DIR not in sys.path:
-    sys.path.insert(0, PROJECT_DIR)
+if os.path.join(PROJECT_DIR, "enclosure") not in sys.path:
+    sys.path.insert(0, os.path.join(PROJECT_DIR, "enclosure"))
 import m3_hardware
 
 BLEND_SOURCE = os.path.join(PROJECT_DIR, "old", "model", "rgb_enclouser.blend")
@@ -57,7 +60,7 @@ BLEND_PRINT_READY = os.path.join(PROJECT_DIR, "old", "model", "rgb_enclouser_pri
 STL_DIR = os.path.join(PROJECT_DIR, "old", "model", "stl")
 MANIFEST_PATH = os.path.join(STL_DIR, "PRINT_NOTES.txt")
 
-# From m3_hardware.py (same constants as encloser.py). See M3_HARDWARE.md.
+# From m3_hardware.py (same constants as encloser.py). See enclosure/README.md.
 INSERT_HARDWARE_NOTES = m3_hardware.insert_hardware_print_notes() + """
 
   Logos (encloser.py LOGO_MODE):

@@ -1,4 +1,23 @@
-# M3 heat-set insert hardware (RGB MIDI enclosure)
+# Enclosure
+
+Blender scripts for the case, internal shelves, component mounts, and printable parts.
+
+## Generate and export
+
+Run from the repository root with Blender installed:
+
+```powershell
+blender --background --python enclosure/encloser.py
+blender --background old/model/rgb_enclouser.blend --python enclosure/export_print.py
+```
+
+The generator uses local reference models and artwork under `old/model/`; these binary assets are not included. Keep that directory in place when using an existing local checkout. Scripts resolve the repository root from their location, a saved blend file, or the working directory. Generated blend/STL files also remain under ignored `old/model/`. An open, saved Blender scene is saved back to its existing location.
+
+`inspect_blend_objects.py` prints object bounds in millimeters for an open scene. `m3_hardware.py` centralizes insert dimensions and print notes. The local bezel-only helper is not distributed.
+
+Geometry generation requires Blender; Python syntax and path-discovery checks alone do not establish print fit. Check dimensions against actual components and insert specifications before printing.
+
+## M3 heat-set insert hardware
 
 All M3 insert bores and screw clearance holes are driven by **`m3_hardware.py`**. Regenerate the Blender model with `encloser.py` after changing constants there.
 
