@@ -1,0 +1,21 @@
+{
+  "quantize": "off",
+  "rhythm_source": "drums",
+  "preview": true,
+  "part_settings": {
+    "other": {
+      "confidence": 0.35,
+      "min_note": 0.12,
+      "max_polyphony": 3,
+      "quantize": "auto"
+    },
+    "piano": {
+      "confidence": 0.35,
+      "min_note": 0.12,
+      "max_polyphony": 3,
+      "quantize": "auto"
+    },
+    "bass": {"quantize": "auto"},
+    "drums": {"quantize": "auto"}
+  }
+}

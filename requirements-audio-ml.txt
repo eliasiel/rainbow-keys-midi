@@ -1,0 +1,5 @@
+# Install after requirements-audio.txt in the isolated audio environment.
+demucs==4.0.1
+torch==2.5.1
+torchaudio==2.5.1
+basic-pitch==0.4.0

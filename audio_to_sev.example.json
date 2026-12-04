@@ -1,0 +1,14 @@
+{
+  "quality": "balanced",
+  "device": "auto",
+  "quantize": "off",
+  "engines": {"vocals": "pyin", "bass": "pyin", "other": "basic-pitch", "drums": "drums"},
+  "programs": {"vocals": 53, "bass": 33, "other": 0},
+  "confidence": 0.2,
+  "min_note": 0.06,
+  "merge_gap": 0.025,
+  "max_events": 8000,
+  "max_polyphony": 0,
+  "overflow": "simplify",
+  "keep_intermediates": true
+}

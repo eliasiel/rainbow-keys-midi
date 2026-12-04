@@ -1,0 +1,53 @@
+# Local environments and generated output
+.venv*/
+.audio-wheels/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+/output*/
+/logs/
+/backups/
+/old/
+/audio_examples/
+/tools/deploy/
+/assets/
+/src/vs1053_patch.py
+
+# Media and binary design files: local only until provenance is approved.
+*.mid
+*.midi
+*.sev
+*.wav
+*.mp3
+*.mp4
+*.gif
+*.png
+*.jpg
+*.jpeg
+*.bin
+*.olbm
+*.uf2
+*.mpy
+*.blend*
+*.stl
+*.xlsx
+*.zip
+
+# Bench captures and local notes
+/log*.txt
+/crash*.txt
+/serial_capture.txt
+/hw_probe_dump.txt
+/one_min.txt
+/_probe_*.py
+/WORKING_SETUP_LOG.md
+/CHECKPOINT_BOXBASE_OK.md
+/M3_HOLES_REVIEW.md
+
+# Credentials and private runtime configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key

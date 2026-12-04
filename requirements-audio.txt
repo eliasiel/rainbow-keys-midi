@@ -1,0 +1,7 @@
+# Python 3.10 recommended. MIDI conversion needs only mido + numpy.
+mido==1.3.3
+numpy==1.26.4
+scipy==1.15.3
+librosa==0.11.0
+soundfile==0.13.1
+imageio-ffmpeg==0.6.0
