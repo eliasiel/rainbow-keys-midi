@@ -2,7 +2,7 @@
 
 ## Current status
 
-**PUBLICATION APPROVED / PUSH PENDING**, with final source checks completed below. The owner approved original-source publication and MIT licensing, and clarified that GitHub is the intended hosting service. The owner explicitly approved adding two supplied prototype photographs and pushing to the proposed private GitHub repository. Remote creation and push are being verified. This is a source prototype, not a certified hardware release.
+**PUBLISHED PRIVATE**, with final source checks completed below. The owner approved original-source publication and MIT licensing, and clarified that GitHub is the intended hosting service. The owner explicitly approved adding two supplied prototype photographs and pushing to the proposed private GitHub repository. Created https://github.com/eliasiel/rainbow-keys-midi as private, pushed `main`, and verified the remote commit and both image files. Photo commit: `c29b6f777085ec1e5e961bae9d397f3992210e2c`. This is a source prototype, not a certified hardware release.
 
 ## Resolved findings
 
@@ -59,16 +59,20 @@ Installed GitHub CLI 2.106.1 from the official portable release, verified agains
 
 ## Concrete publication proposal
 
-- Destination: new GitHub repository `eliasiel/rainbow-keys-midi`; destination lookup returned 404 (no accessible existing repository).
+- Destination: GitHub repository [`eliasiel/rainbow-keys-midi`](https://github.com/eliasiel/rainbow-keys-midi), created and verified private.
 - Visibility: private; branch: `main`.
 - Include: explicit source/test/tool/documentation/dependency/license candidate list in the manifest.
 - Exclude: local media, vendor payload, environments and archives described above.
 - License: MIT for original software; preserve upstream notices.
-- Git: `main`; initial source commit prepared locally after staged-content verification. No remote creation, push, force-push, history rewrite, or branch deletion.
+- Git: `main` tracks `origin/main` at the approved GitHub repository. Initial source and photo commits were pushed. No force-push, history rewrite, or branch deletion.
 - Initial commit title: `Prepare Rainbow Keys prototype for portfolio review` after final staged-content verification.
 
-Publication approval must name the destination and exact commit before creating the remote or pushing. The user's approval to fix preparation blockers and set up CLI did not identify a repository owner or approve a public visibility change. Portfolio description/topics, release draft, CV/LinkedIn copy and demonstration outline are in [PORTFOLIO.md](PORTFOLIO.md).
+The owner approved the named private destination and requested adding the supplied photos and pushing. That publication is complete. No public visibility change was requested or performed. Portfolio description/topics, release draft, CV/LinkedIn copy and demonstration outline are in [PORTFOLIO.md](PORTFOLIO.md).
 
 ## Approved photo addition
 
 Added two owner-supplied prototype photographs to the README with specific `.gitignore` exceptions. Both retain their exact original bytes. JPEG metadata inspection found no EXIF or GPS; visible images show hardware on a tabletop. This addition is explicitly approved along with the private GitHub push. Original hardware validation limitations remain unchanged.
+
+## Remote verification
+
+Verified GitHub `main` matched the pushed photo commit. GitHub Contents API returned README and both JPEG files with expected byte sizes (164,327 and 267,263). GitHub repository metadata confirmed private visibility. A documentation-only follow-up records completion.
