@@ -2,7 +2,7 @@
 
 ## Current status
 
-**PREPARED / AWAITING PUBLICATION APPROVAL**, with final source checks completed below. The owner approved original-source publication and MIT licensing, and clarified that GitHub is the intended hosting service. No remote repository was created and no content was pushed. This is a source prototype, not a certified hardware release.
+**PUBLICATION APPROVED / PUSH PENDING**, with final source checks completed below. The owner approved original-source publication and MIT licensing, and clarified that GitHub is the intended hosting service. The owner explicitly approved adding two supplied prototype photographs and pushing to the proposed private GitHub repository. Remote creation and push are being verified. This is a source prototype, not a certified hardware release.
 
 ## Resolved findings
 
@@ -68,3 +68,7 @@ Installed GitHub CLI 2.106.1 from the official portable release, verified agains
 - Initial commit title: `Prepare Rainbow Keys prototype for portfolio review` after final staged-content verification.
 
 Publication approval must name the destination and exact commit before creating the remote or pushing. The user's approval to fix preparation blockers and set up CLI did not identify a repository owner or approve a public visibility change. Portfolio description/topics, release draft, CV/LinkedIn copy and demonstration outline are in [PORTFOLIO.md](PORTFOLIO.md).
+
+## Approved photo addition
+
+Added two owner-supplied prototype photographs to the README with specific `.gitignore` exceptions. Both retain their exact original bytes. JPEG metadata inspection found no EXIF or GPS; visible images show hardware on a tabletop. This addition is explicitly approved along with the private GitHub push. Original hardware validation limitations remain unchanged.

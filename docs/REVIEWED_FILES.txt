@@ -1,4 +1,4 @@
-Publication candidates, 2026-12-04. Text/AST/scanner coverage; focused semantic review as documented.
+Publication candidates, 2026-12-04. Text/AST/scanner coverage; focused semantic review as documented. Two approved JPEGs reviewed visually and for metadata.
 
 .gitignore
 AUDIO_QUALITY_TEST.md
@@ -34,6 +34,8 @@ docs/PORTFOLIO.md
 docs/PUBLICATION_READINESS.md
 docs/REVIEWED_FILES.txt
 docs/THIRD_PARTY_REVIEW.md
+docs/images/rainbow-keys-front.jpg
+docs/images/rainbow-keys-top.jpg
 encloser.py
 export_bezel.py
 export_print.py

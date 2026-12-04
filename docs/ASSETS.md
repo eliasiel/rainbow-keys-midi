@@ -21,3 +21,7 @@ Record its author, exact source, license or explicit permission, required notice
 The upload manifest maps six local snake-case Band Builder files from `assets/Rainbow Band/songs` to the title-cased runtime names under `/band_songs`; an offline contract test verifies the mapping.
 
 The owner approved original source publication and MIT licensing. Embedded original bitmap code is covered by that approval; it does not license third-party media. Vendor MIDI words formerly duplicated in two source files now live only in ignored `src/vs1053_patch.py`, preserved byte-for-byte locally. Both loaders import that module when loading MIDI. The full uploader requires it; a source-only checkout will report it missing. Obtain the correct VS1053b real-time MIDI start patch from the vendor under its applicable terms and provide a local `RTMIDI_PLUGIN` sequence before deployment. No firmware payload is downloaded automatically.
+
+## Approved prototype photos
+
+The owner supplied and explicitly approved `docs/images/rainbow-keys-front.jpg` and `docs/images/rainbow-keys-top.jpg` for publication. These are the only JPEG exceptions to the ignore policy. Both are copied unchanged; metadata inspection found no EXIF/GPS fields. Visible content was reviewed: prototype hardware on a tabletop, without people or identifying documents. Photos are documentation; the software MIT license does not claim rights to third-party marks visible on the hardware.

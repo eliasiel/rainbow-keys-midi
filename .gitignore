@@ -51,3 +51,7 @@ __pycache__/
 !.env.example
 *.pem
 *.key
+
+# Owner-approved prototype photographs (only these media exceptions).
+!/docs/images/rainbow-keys-front.jpg
+!/docs/images/rainbow-keys-top.jpg

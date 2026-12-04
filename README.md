@@ -4,6 +4,8 @@ A colorful MIDI instrument built around a Pico-class microcontroller, a 4Ã—4 RGB
 
 **Status:** personal hardware/software prototype. Firmware and desktop tools are implemented. Selected host checks pass; vendor payloads and media remain local prerequisites excluded from publication. No release or hardware validation was performed during publication preparation. See [publication readiness](docs/PUBLICATION_READINESS.md).
 
+![Rainbow Keys prototype with illuminated 4×4 keypad and OLED display](docs/images/rainbow-keys-top.jpg)
+
 ## Why this project
 
 Rainbow Keys explores making music through tactile, illuminated controls. The engineering work spans constrained-memory MIDI scheduling, shared SPI bus ownership, display updates that must not interrupt audio, offline transcription, and mechanical integration.
@@ -96,7 +98,11 @@ Use Blender to run `encloser.py`, then export with `export_print.py` or `export_
 
 ## Demonstration
 
-No approved photos, videos, or screenshots are included in the publication set. Suggested captures and a video outline are in [portfolio copy](docs/PORTFOLIO.md). Local previews are development artifacts and are not evidence of a new physical validation.
+Owner-provided photographs show the assembled prototype: the top view above shows the RGB keypad and OLED; the front view below shows the enclosure and two speakers. These photos document the build but do not replace functional hardware validation.
+
+![Front of the Rainbow Keys enclosure with two speakers](docs/images/rainbow-keys-front.jpg)
+
+No demonstration video is included yet. Suggested captures and a video outline are in [portfolio copy](docs/PORTFOLIO.md).
 
 ## Limitations and next steps
 
